@@ -1,0 +1,53 @@
+
+import random
+
+class Card:
+    def __init__(self, rank, suit):
+        self.rank = rank
+        self.suit = suit
+
+    def draw(self):
+        rank = str(self.rank)
+
+        return [
+            "┌─────────┐",
+            f"│ {rank:<2}      │",
+            "│         │",
+            f"│    {self.suit}    │",
+            "│         │",
+            f"│      {rank:>2} │",
+            "└─────────┘"
+        ]
+    
+class Deck:
+    def __init__(self):
+        ranks = [
+            "A", "2", "3", "4", "5", "6", "7",
+            "8", "9", "10", "J", "Q", "K"
+        ]
+        suits = ["♥", "♦", "♣", "♠"]
+
+        self.cards = [
+            Card(rank, suit)
+            for suit in suits
+            for rank in ranks
+        ]
+
+        random.shuffle(self.cards)
+
+    def deal(self, amount):
+        return [self.cards.pop() for _ in range(amount)]
+
+
+def show_hand(hand):
+    pictures = [card.draw() for card in hand]
+
+    for line in zip(*pictures):
+        print("  ".join(line))
+
+
+deck = Deck()
+hand = deck.deal(5)
+
+print("Твоя рука:\n")
+show_hand(hand)
