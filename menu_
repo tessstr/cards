@@ -1,0 +1,31 @@
+import random
+import os
+
+def clearConsole():   command = 'clear'   if os.name in ('nt','dos'):      command = 'cls'   os.system(command)
+
+def main_menu():   print("----[Welcome to Casino]----")
+   print("----[Select your game]----\n")
+    print("[1] Roulette [2] Blackjack  [3] Horses \n [4] Poker [5] Slots")
+wallet = 0print("Wallet: $", wallet)
+game = int(input("\nPlease Select your game: "))
+if game == 1:    roulette(wallet)
+elif game == 2:    bl_(wallet)
+elif game == 3:    horses(wallet)
+elif game == 4:    poker(wallet)
+elif game == 5:    slots(wallet)
+
+def showTip():   print("\n----[Useful Tip]----""\nTo go back at the main menu at any given time, press ______.")
+
+def Horses(wallet):    clearConsole()
+    print("----[NOW PLAYING]----\n""----[Horse betting]----")
+    horses_list = ['A', 'B', 'C', 'D', 'E']
+    print(horses_list)
+    selection = input("please choose your champion: ")
+    bet = input("how much u want to bet?: ")
+
+    if errorHandling(bet, wallet, selection):        #betCheck(wallet, bet)        #здесь функция для проверки ставки + денег        winnings = bet * 6        winner = random.choice(horses_list)
+        if selection == winner:            print("Congratulations! Your horse won! You won: ")
+            wallet += winnings
+        else:            print("Too bad! You lost!")
+            wallet -= bet
+            print("Winning horse was: " + random_horse)
