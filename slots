@@ -2,49 +2,29 @@ import random
 import time
 import os
 
-# Настройки игры
-symbols = ["🍒", "🍋", "🍊", "🍇", "💎", "7️⃣"]
-balance = 1000
-
-# Таблица выигрышей
-payouts = {
+# Настройки игрыsymbols = ["🍒", "🍋", "🍊", "🍇", "💎", "7⃣"]
+balance = 1000# Таблица выигрышейpayouts = {
     "🍒": 2,
     "🍋": 3,
     "🍊": 4,
     "🍇": 5,
     "💎": 10,
-    "7️⃣": 20
-}
+    "7️⃣": 20}
 
+def clear():    os.system("cls" if os.name == "nt" else "clear")
 
-def clear():
-    os.system("cls" if os.name == "nt" else "clear")
-
-
-def show_slot(reels):
-    print("\n╔═══════════════════════════╗")
-    print("║       🎰 SLOT MACHINE     ║")
+def show_slot(reels):    print("\n╔═══════════════════════════╗")
+    print("║    🎰 SLOT MACHINE     ║")
     print("╠═══════════════════════════╣")
-    print(f"║       {'  |  '.join(reels)}       ║")
+    print(f"║  {'  |  '.join(reels)}       ║")
     print("╚═══════════════════════════╝")
 
+def spin():    global balance
 
-def spin():
-    global balance
-
-    bet = 0
-
-    while bet <= 0 or bet > balance:
-        try:
-            bet = int(input(f"\nТвоя ставка (баланс {balance}): "))
-        except ValueError:
-            print("Введите целое число!")
-            bet = 0
-
-        if bet > balance:
-            print("Недостаточно очков!")
-        elif bet <= 0:
-            print("Ставка должна быть больше нуля!")
+    bet = 0    while bet <= 0 or bet > balance:        try:            bet = int(input(f"\nТвоя ставка (баланс {balance}): "))
+        except ValueError:            print("Введите целое число!")
+            bet = 0        if bet > balance:            print("Недостаточно очков!")
+        elif bet <= 0:            print("Ставка должна быть больше нуля!")
 
     balance -= bet
 
@@ -53,70 +33,50 @@ def spin():
     reels = ["❔", "❔", "❔"]
     show_slot(reels)
 
-    for i in range(3):
-        time.sleep(0.7)
+    for i in range(3):        time.sleep(0.7)
         reels[i] = random.choice(symbols)
         show_slot(reels)
 
-    # Проверка результата
-    if reels[0] == reels[1] == reels[2]:
-        win = bet * payouts[reels[0]]
+    # Проверка результата    if reels[0] == reels[1] == reels[2]:        win = bet * payouts[reels[0]]
         balance += win
 
         print(f"\n🎉 ДЖЕКПОТ! Выигрыш: {win} очков!")
 
-    elif reels[0] == reels[1] or reels[1] == reels[2] or reels[0] == reels[2]:
-        win = bet * 2
-        balance += win
+    elif reels[0] == reels[1] or reels[1] == reels[2] or reels[0] == reels[2]:        win = bet * 2        balance += win
 
         print(f"\n✨ Совпадение! Выигрыш: {win} очков!")
 
-    else:
-        print("\n❌ Не повезло! Попробуй ещё раз.")
+    else:        print("\n❌ Не повезло! Попробуй ещё раз.")
 
     print(f"\nБаланс: {balance} очков")
 
+#менюdef main():    global balance
 
-# Главное меню
-def main():
-    global balance
+    while True:        clear()
 
-    while True:
-        clear()
-
-        print("╔═══════════════════════════╗")
+        print("╔═════════════════════════════╗")
         print("║       🎰 CASINO 🎰        ║")
-        print("╠═══════════════════════════╣")
-        print(f"║     Баланс: {balance}         ║")
-        print("╠═══════════════════════════╣")
+        print("╠═══════════════════════════════╣")
+        print(f"║     Баланс: {balance}          ║")
+        print("╠═══════════════════════════════╣")
         print("║ 1. Играть                 ║")
         print("║ 2. Таблица выигрышей      ║")
         print("║ 3. Выход                  ║")
-        print("╚═══════════════════════════╝")
+        print("╚═══════════════════════════════╝")
 
         choice = input("\nВыбери действие: ")
 
-        if choice == "1":
-            if balance <= 0:
-                print("Очки закончились!")
+        if choice == "1":            if balance <= 0:                print("Очки закончились!")
                 input("Нажми Enter...")
-            else:
-                spin()
+            else:                spin()
                 input("\nНажми Enter для продолжения...")
 
-        elif choice == "2":
-            print("\nТАБЛИЦА ВЫИГРЫШЕЙ:")
-            for symbol, multiplier in payouts.items():
-                print(f"{symbol} {symbol} {symbol} = x{multiplier}")
+        elif choice == "2":            print("\nТАБЛИЦА ВЫИГРЫШЕЙ:")
+            for symbol, multiplier in payouts.items():                print(f"{symbol} {symbol} {symbol} = x{multiplier}")
             input("\nНажми Enter...")
 
-        elif choice == "3":
-            print("\nСпасибо за игру!")
-            break
-
-        else:
-            print("Неверный выбор!")
+        elif choice == "3":            print("\nСпасибо за игру!")
+            break        else:            print("Неверный выбор!")
             time.sleep(1)
 
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__":    main()
